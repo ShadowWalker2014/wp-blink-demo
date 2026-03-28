@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/ai-agent",
+  "title": "Blink AI Agent",
+  "category": "blink-ai",
+  "icon": "superhero",
+  "description": "Full-featured AI research agent with web search, image generation, code execution, and chat history.",
+  "keywords": ["agent", "ai", "research", "chat", "blink"],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "title": { "type": "string", "default": "Research & Creation Agent" }
+  },
+  "supports": { "html": false, "align": ["full", "wide"] },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

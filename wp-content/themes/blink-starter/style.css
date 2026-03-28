@@ -1,0 +1,765 @@
+/*
+Theme Name: Blink Starter
+Version: 9.0.0
+*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK THEME TOKENS (default) ─────────────────────────────────── */
+:root,html,[data-theme="dark"]{
+  --bg:   #09090b;
+  --bg2:  #111113;
+  --bg3:  #18181b;
+  --bg4:  #27272a;
+  --fg:   #fafafa;
+  --fg2:  #a1a1aa;
+  --fg3:  #71717a;
+  --border:  #27272a;
+  --border2: #3f3f46;
+  --accent:  #818cf8;
+  --accent2: #6366f1;
+  --accent-bg:     rgba(129,140,248,.08);
+  --accent-border: rgba(129,140,248,.18);
+  --card: #111113;
+  --card-hover: #18181b;
+  --sm:  0 1px 2px rgba(0,0,0,.4);
+  --md:  0 4px 16px rgba(0,0,0,.5);
+  --lg:  0 16px 48px rgba(0,0,0,.6);
+  --glow:0 0 80px -16px rgba(99,102,241,.35);
+  --ease: cubic-bezier(.4,0,.2,1);
+  --out:  cubic-bezier(0,0,.2,1);
+  color-scheme: dark;
+}
+
+
+/* ── BASE ─────────────────────────────────────────────────────────── */
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  color:var(--fg);
+  background:var(--bg);
+  font-size:15px;
+  line-height:1.65;
+  overflow-x:hidden;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:#fff}
+
+/* ── NATIVE BLOCK HOMEPAGE HELPERS ───────────────────────────────── */
+/* Hero: animated grid + glow as CSS pseudo-elements */
+.blink-hero-block {
+  position: relative;
+  overflow: hidden;
+}
+.blink-hero-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(129,140,248,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129,140,248,.12) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 55% 55% at 50% 30%, black 0%, transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 55% at 50% 30%, black 0%, transparent 65%);
+  pointer-events: none;
+  animation: grid-pulse 6s ease-in-out infinite alternate;
+}
+.blink-hero-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 10%, rgba(99,102,241,.18) 0%, transparent 55%);
+  pointer-events: none;
+  animation: glow-shift 8s ease-in-out infinite alternate;
+}
+/* Feature grid: adjacent border collapse */
+.blink-feature-grid + .blink-feature-grid,
+.blink-feature-grid + .wp-block-spacer + .blink-feature-grid {
+  margin-top: 1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.blink-feature-grid:first-of-type {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+/* CTA gradient top border effect */
+.blink-cta-card {
+  position: relative;
+  overflow: hidden;
+}
+.blink-cta-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(99,102,241,.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+/* Column text alignment for stats */
+.wp-block-columns .wp-block-column { text-align: center; }
+
+/* ── AGENT PAGE: full-screen like Claude/ChatGPT ─────────────────── */
+/* WordPress adds page-slug-{name} to body — target the /agent/ page  */
+.page-slug-agent .site-header,
+.page-slug-agent .site-footer,
+.page-slug-agent .page-hero,
+.page-slug-agent .page-hero__glow,
+.page-slug-agent .wp-block-spacer { display: none !important; }
+
+.page-slug-agent,
+.page-slug-agent body { overflow: hidden; }
+
+.page-slug-agent main.wp-block-group,
+.page-slug-agent .wp-site-blocks,
+.page-slug-agent .blink-agent-block,
+.page-slug-agent .wp-block-post-content { padding: 0 !important; margin: 0 !important; }
+
+/* Admin bar = 32px on desktop, 46px on mobile */
+.admin-bar .page-slug-agent .blink-agent-app {
+  height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)) !important;
+}
+.page-slug-agent .blink-agent-app {
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+/* ── SURVEY PAGE: full-screen Typeform-style ─────────────────────── */
+.page-slug-survey .site-header,
+.page-slug-survey .site-footer,
+.page-slug-survey .page-hero,
+.page-slug-survey .wp-block-spacer { display: none !important; }
+
+.page-slug-survey,
+.page-slug-survey body { overflow: hidden; }
+
+.page-slug-survey main.wp-block-group,
+.page-slug-survey .wp-site-blocks,
+.page-slug-survey .blink-survey-block,
+.page-slug-survey .wp-block-post-content { padding: 0 !important; margin: 0 !important; }
+
+.page-slug-survey .blink-survey-widget {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+.page-slug-survey .blink-survey-wrap.sv-embed {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.admin-bar .page-slug-survey .blink-survey-widget,
+.admin-bar .page-slug-survey .blink-survey-wrap.sv-embed {
+  height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)) !important;
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px)) !important;
+}
+/* Nav buttons: fixed to viewport so overflow:hidden on wrap never clips them */
+.page-slug-survey .sv-nav {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 100;
+}
+.admin-bar .page-slug-survey .sv-nav {
+  bottom: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+}
+
+/* ── FORCE DARK MODE — beats WordPress global-styles inline CSS ──── */
+/* theme.json outputs body{background:#fff} as an inline <style> after
+   our stylesheet. This selector wins via specificity + !important.   */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] .wp-site-blocks {
+  background-color: var(--bg) !important;
+  color: var(--fg) !important;
+}
+/* Stop WordPress from colouring headings with the theme.json heading colour */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 {
+  color: var(--fg) !important;
+}
+
+/* ── SUPPRESS WORDPRESS PAGE TITLE ───────────────────────────────── */
+/* Block themes sometimes output an entry-title; suppress it */
+.entry-title,.wp-block-post-title,
+h1.page-title,h1.entry-title{display:none !important}
+
+/* Also suppress wp:query-title if accidentally included */
+.wp-block-query-title{display:none !important}
+
+/* ── SCROLLBAR ───────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--fg3)}
+
+/* ── NOISE TEXTURE ───────────────────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+
+/* ── HEADER ──────────────────────────────────────────────────────── */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:all .3s var(--ease);
+}
+/* When WP admin bar is visible, push the header down.
+   WordPress exposes --wp-admin--admin-bar--height (32px desktop, 46px mobile). */
+.admin-bar .site-header{
+  top:var(--wp-admin--admin-bar--height, 32px);
+}
+.site-header.scrolled{
+  background:rgba(9,9,11,.75);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .site-header.scrolled{
+  background:rgba(255,255,255,.82);
+}
+.header__inner{
+  max-width:1160px;margin:0 auto;padding:20px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.header__logo{
+  font-size:17px;font-weight:700;letter-spacing:-.035em;
+  color:var(--fg);transition:opacity .15s;
+}
+.header__logo:hover{opacity:.65}
+.header__nav{display:flex;gap:30px;align-items:center}
+.header__nav a{
+  font-size:13.5px;font-weight:450;color:var(--fg3);
+  transition:color .15s var(--ease);letter-spacing:.005em;
+}
+.header__nav a:hover{color:var(--fg)}
+.header__toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.header__toggle span{width:20px;height:1.5px;background:var(--fg);transition:all .2s var(--ease)}
+@media(max-width:768px){
+  .header__nav{
+    display:none;position:fixed;inset:0;
+    background:rgba(9,9,11,.97);backdrop-filter:blur(24px);
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:36px;z-index:300;
+  }
+  [data-theme="light"] .header__nav{background:rgba(255,255,255,.97)}
+  .header__nav.open{display:flex}
+  .header__nav a{font-size:22px;font-weight:500}
+  .header__toggle{display:flex;z-index:400}
+}
+
+/* ── HERO ────────────────────────────────────────────────────────── */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(160px,24vw,260px) 28px clamp(100px,16vw,180px);
+  background:var(--bg);
+}
+.hero__grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--accent-border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--accent-border) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 30%,black 0%,transparent 65%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 30%,black 0%,transparent 65%);
+  opacity:.5;animation:grid-pulse 6s ease-in-out infinite alternate;
+}
+@keyframes grid-pulse{0%{opacity:.3}100%{opacity:.6}}
+.hero__glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 10%,rgba(99,102,241,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 30% 25% at 75% 65%,rgba(129,140,248,.06) 0%,transparent 50%);
+  animation:glow-shift 8s ease-in-out infinite alternate;
+}
+@keyframes glow-shift{0%{opacity:.7;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
+.hero__inner{
+  max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:1;
+}
+.hero__badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 16px;border-radius:99px;
+  border:1px solid var(--border);background:var(--bg2);
+  color:var(--fg3);margin-bottom:40px;
+}
+.hero__badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);
+  animation:badge-dot 2.2s ease-in-out infinite;
+}
+@keyframes badge-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero h1{
+  font-size:clamp(38px,7vw,80px);font-weight:700;
+  letter-spacing:-.055em;line-height:1.01;
+  margin-bottom:28px;color:var(--fg);
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent) 0%,#c084fc 50%,var(--accent) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradient-shift 4s ease infinite;
+}
+@keyframes gradient-shift{0%,100%{background-position:0% center}50%{background-position:200% center}}
+.hero__sub{
+  font-size:clamp(15px,1.5vw,18px);color:var(--fg2);
+  line-height:1.75;max-width:520px;margin:0 auto 52px;
+}
+.hero__actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ── BUTTONS ─────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:500;padding:12px 26px;
+  border-radius:9px;cursor:pointer;
+  transition:all .15s var(--ease);border:none;font-family:inherit;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--primary{
+  background:var(--accent2);color:#fff;font-weight:600;
+  box-shadow:var(--md),0 0 0 0 rgba(99,102,241,0);
+}
+.btn--primary:hover{
+  background:var(--accent);
+  box-shadow:var(--lg),var(--glow);
+}
+.btn--ghost{
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--fg2);
+}
+.btn--ghost:hover{border-color:var(--border2);color:var(--fg);background:var(--bg4)}
+
+/* ── SECTIONS ────────────────────────────────────────────────────── */
+.section{padding:clamp(80px,10vw,140px) 28px}
+.section__inner{max-width:1120px;margin:0 auto}
+.section--narrow .section__inner{max-width:720px}
+.sh{text-align:center;margin-bottom:clamp(48px,6vw,72px)}
+.sh h2{
+  font-size:clamp(28px,3.5vw,46px);font-weight:700;
+  letter-spacing:-.04em;line-height:1.08;
+  margin-bottom:14px;color:var(--fg) !important;
+}
+.sh p{font-size:16px;color:var(--fg2);max-width:480px;margin:0 auto;line-height:1.65}
+
+/* ── FEATURE GRID ────────────────────────────────────────────────── */
+.fgrid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+}
+.fcard{
+  background:var(--card);padding:32px 28px;position:relative;
+  overflow:hidden;transition:background .2s var(--ease);
+}
+.fcard:hover{background:var(--card-hover)}
+.fcard::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  transition:opacity .3s;pointer-events:none;
+  background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),var(--accent-bg),transparent);
+}
+.fcard:hover::after{opacity:1}
+.fcard__icon{
+  width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;margin-bottom:16px;
+  background:var(--accent-bg);border:1px solid var(--accent-border);
+}
+.fcard h3{
+  font-size:14.5px;font-weight:600;margin-bottom:8px;
+  color:var(--fg) !important;transition:color .15s;
+  letter-spacing:-.01em;
+}
+.fcard:hover h3{color:var(--accent) !important}
+.fcard p{font-size:13.5px;line-height:1.65;color:var(--fg2)}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* ── STATS ───────────────────────────────────────────────────────── */
+.stats{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.snum{
+  font-size:clamp(44px,6vw,68px);font-weight:700;
+  letter-spacing:-.06em;line-height:1;margin-bottom:8px;
+  color:var(--fg);font-variant-numeric:tabular-nums;
+}
+.slbl{font-size:12px;font-weight:500;color:var(--fg3);text-transform:uppercase;letter-spacing:.07em}
+@media(max-width:640px){.sgrid{grid-template-columns:repeat(2,1fr);gap:40px 24px}}
+
+/* ── STEPS ───────────────────────────────────────────────────────── */
+.steps{background:var(--bg)}
+.stgrid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+}
+.stp{background:var(--card);padding:40px 32px}
+.stp__n{
+  font-size:54px;font-weight:800;letter-spacing:-.07em;
+  line-height:1;margin-bottom:20px;
+  color:var(--border2);
+}
+.stp h3{font-size:15.5px;font-weight:600;margin-bottom:8px;color:var(--fg) !important}
+.stp p{font-size:13.5px;line-height:1.7;color:var(--fg2)}
+@media(max-width:768px){.stgrid{grid-template-columns:1fr}}
+
+/* ── CTA BLOCK ───────────────────────────────────────────────────── */
+.cta{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:20px;padding:clamp(56px,8vw,96px) clamp(24px,4vw,64px);
+  text-align:center;position:relative;overflow:hidden;
+  max-width:960px;margin:0 auto;
+}
+.cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(99,102,241,.12) 0%,transparent 55%);
+  pointer-events:none;
+}
+.cta::after{
+  content:'';position:absolute;inset:0;border-radius:20px;padding:1px;
+  background:linear-gradient(180deg,var(--accent-border) 0%,transparent 35%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;pointer-events:none;
+}
+.cta h2{
+  font-size:clamp(26px,3.5vw,42px);font-weight:700;
+  letter-spacing:-.035em;color:var(--fg) !important;
+  margin-bottom:14px;position:relative;
+}
+.cta>p{
+  font-size:16px;color:var(--fg2);margin-bottom:40px;
+  position:relative;line-height:1.65;
+}
+
+/* ── PAGE HERO ───────────────────────────────────────────────────── */
+.page-hero{
+  background:var(--bg);position:relative;overflow:hidden;
+  padding:clamp(150px,20vw,220px) 28px clamp(64px,8vw,96px);text-align:center;
+}
+.page-hero__glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 45% at 50% 15%,rgba(99,102,241,.12) 0%,transparent 55%);
+}
+.page-hero h1{
+  font-size:clamp(36px,6vw,66px);font-weight:700;
+  letter-spacing:-.045em;line-height:1.05;
+  color:var(--fg) !important;position:relative;z-index:1;margin-bottom:18px;
+}
+.page-hero p{
+  font-size:clamp(15px,1.4vw,18px);color:var(--fg2);
+  max-width:500px;margin:0 auto;position:relative;z-index:1;line-height:1.75;
+}
+
+/* ── PROSE ───────────────────────────────────────────────────────── */
+.prose h2{
+  font-size:24px;font-weight:700;letter-spacing:-.025em;
+  margin-bottom:14px;color:var(--fg) !important;
+}
+.prose p{font-size:15px;line-height:1.85;color:var(--fg2)}
+.prose hr{border:none;height:1px;background:var(--border);margin:52px 0}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ── CONTACT ─────────────────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-grid__label{
+  font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--fg3);margin-bottom:8px;
+}
+.contact-grid a{font-size:15px;color:var(--accent);font-weight:500;transition:opacity .15s}
+.contact-grid a:hover{opacity:.7}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+.site-footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:80px 28px 48px;
+}
+.footer__inner{max-width:1120px;margin:0 auto}
+.footer__grid{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:48px;margin-bottom:64px;
+}
+.footer__logo{
+  font-size:17px;font-weight:700;letter-spacing:-.03em;
+  color:var(--fg);display:block;margin-bottom:12px;
+}
+.footer__brand p{font-size:13px;line-height:1.65;color:var(--fg3);max-width:240px}
+.footer__col h4{
+  font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--fg3);margin-bottom:16px;
+}
+.footer__col a{
+  display:block;font-size:13.5px;color:var(--fg2);
+  padding:4px 0;transition:color .15s;
+}
+.footer__col a:hover{color:var(--fg)}
+.footer__bottom{
+  border-top:1px solid var(--border);padding-top:24px;
+  font-size:12.5px;color:var(--fg3);text-align:center;
+}
+@media(max-width:800px){.footer__grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:480px){.footer__grid{grid-template-columns:1fr}}
+
+/* ── ANIMATIONS ──────────────────────────────────────────────────── */
+.anim{opacity:0;transform:translateY(22px);transition:opacity .65s var(--out),transform .65s var(--out)}
+.anim.visible{opacity:1;transform:none}
+.anim-s{opacity:0;transform:scale(.96);transition:opacity .65s var(--out),transform .65s var(--out)}
+.anim-s.visible{opacity:1;transform:none}
+.stagger>.anim:nth-child(1){transition-delay:0ms}
+.stagger>.anim:nth-child(2){transition-delay:60ms}
+.stagger>.anim:nth-child(3){transition-delay:120ms}
+.stagger>.anim:nth-child(4){transition-delay:180ms}
+.stagger>.anim:nth-child(5){transition-delay:240ms}
+.stagger>.anim:nth-child(6){transition-delay:300ms}
+
+/* ── WORDPRESS BLOCK OVERRIDES ───────────────────────────────────── */
+/* Force all WP native blocks to use theme colors, not WordPress defaults */
+.wp-block-heading,
+.wp-block-heading h1,.wp-block-heading h2,.wp-block-heading h3,
+.wp-block-heading h4,.wp-block-heading h5,.wp-block-heading h6,
+h1.wp-block-heading,h2.wp-block-heading,h3.wp-block-heading{
+  color:var(--fg) !important;
+  font-family:'Inter',system-ui,sans-serif !important;
+}
+.wp-block-paragraph{
+  color:var(--fg2) !important;
+  font-family:'Inter',system-ui,sans-serif !important;
+}
+.wp-block-separator{
+  border:none !important;
+  border-top:1px solid var(--border) !important;
+  margin-top:0 !important; margin-bottom:0 !important;
+}
+.wp-block-group{background:transparent}
+.wp-block-spacer{display:block}
+/* Button blocks */
+.wp-block-button__link{
+  font-family:'Inter',system-ui,sans-serif !important;
+  transition:all .15s var(--ease) !important;
+}
+.wp-block-button__link:hover{opacity:.88;transform:translateY(-1px)}
+
+/* Ensure main content area fills properly */
+main.wp-block-group{min-height:calc(100vh - 80px)}
+
+/* Remove default body top padding WordPress sometimes adds */
+.wp-admin-bar + body,body.admin-bar{padding-top:0}
+
+/* ── Header clearance for all content pages (header is fixed, 64px tall) ── */
+/* Homepage, agent, survey handle their own top spacing — exclude them */
+body.single-post .wp-site-blocks,
+body.single .wp-site-blocks,
+body.page:not(.page-id-20):not(.page-slug-agent):not(.page-slug-survey):not(.page-slug-live-chat):not(.page-slug-whiteboard) .wp-site-blocks,
+body.category .wp-site-blocks,
+body.archive .wp-site-blocks,
+body.search .wp-site-blocks,
+body.blog .wp-site-blocks {
+  padding-top: 64px;
+}
+.admin-bar body.single-post .wp-site-blocks,
+.admin-bar body.single .wp-site-blocks,
+.admin-bar body.page:not(.page-id-20):not(.page-slug-agent):not(.page-slug-survey) .wp-site-blocks,
+.admin-bar body.category .wp-site-blocks,
+.admin-bar body.archive .wp-site-blocks {
+  padding-top: 96px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SINGLE ARTICLE LAYOUT
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Outer wrapper — clears fixed header, centers content */
+.bl-article-wrap {
+  padding: 96px clamp(20px, 4vw, 40px) 96px;
+}
+.admin-bar .bl-article-wrap { padding-top: 128px; }
+
+/* Content column — max 720px, readable measure */
+.bl-article-wrap .wp-block-post-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ── Typography ────────────────────────────────────────────── */
+
+.bl-article-wrap .wp-block-post-content > h1:first-child {
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--fg);
+  margin: 0 0 20px;
+}
+.bl-article-wrap .wp-block-post-content h2 {
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--fg);
+  margin: 40px 0 12px;
+}
+.bl-article-wrap .wp-block-post-content h3 {
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--fg);
+  margin: 28px 0 8px;
+}
+.bl-article-wrap .wp-block-post-content p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--fg2);
+  margin: 0 0 16px;
+}
+.bl-article-wrap .wp-block-post-content strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+.bl-article-wrap .wp-block-post-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bl-article-wrap .wp-block-post-content a:hover { opacity: .8; }
+
+/* ── Lists ─────────────────────────────────────────────────── */
+
+.bl-article-wrap .wp-block-post-content ul,
+.bl-article-wrap .wp-block-post-content ol {
+  padding-left: 24px;
+  margin: 0 0 16px;
+}
+.bl-article-wrap .wp-block-post-content li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--fg2);
+  margin-bottom: 6px;
+}
+/* Custom no-bullet list items (our featureList uses list-style:none) */
+.bl-article-wrap .wp-block-post-content ul[style*="list-style:none"] {
+  padding-left: 0;
+}
+.bl-article-wrap .wp-block-post-content ul[style*="list-style:none"] li {
+  margin-bottom: 0;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+
+.bl-article-wrap .wp-block-post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bl-article-wrap .wp-block-post-content th {
+  background: var(--bg3);
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.bl-article-wrap .wp-block-post-content td {
+  padding: 10px 14px;
+  color: var(--fg2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.bl-article-wrap .wp-block-post-content tr:last-child td { border-bottom: none; }
+.bl-article-wrap .wp-block-post-content tr:nth-child(even) td { background: var(--bg2); }
+
+/* ── Code ───────────────────────────────────────────────────── */
+
+.bl-article-wrap .wp-block-post-content code {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 12.5px;
+  background: var(--bg3);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.bl-article-wrap .wp-block-post-content pre {
+  background: var(--bg2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 20px 0;
+  color: var(--fg2) !important;
+}
+.bl-article-wrap .wp-block-post-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* ── Article component divs (stat bar, featureList, faq, cta) ── */
+
+/* Fix wpautop orphaned <p> tags inside component blocks */
+.bl-article-wrap .wp-block-post-content div > p:empty,
+.bl-article-wrap .wp-block-post-content div > br {
+  display: none;
+}
+
+/* Stat bar */
+.bl-article-wrap .wp-block-post-content div[style*="flex-wrap:wrap"][style*="gap:1px"] {
+  display: flex !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Feature list */
+.bl-article-wrap .wp-block-post-content ul[style*="list-style:none"][style*="border"] li {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* FAQ, callout, cta — ensure no stray text color override */
+.bl-article-wrap .wp-block-post-content div[style*="var(--bg2)"] h2,
+.bl-article-wrap .wp-block-post-content div[style*="var(--bg2)"] h3 {
+  margin-top: 0;
+}
+.bl-article-wrap .wp-block-post-content div[style*="var(--bg2)"] p { margin-bottom: 0; }
+
+/* ── Back link ──────────────────────────────────────────────── */
+.bl-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--fg3);
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color .15s;
+}
+.bl-back:hover { color: var(--fg); }

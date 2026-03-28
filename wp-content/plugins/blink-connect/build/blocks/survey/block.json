@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/survey",
+  "title": "Blink Survey",
+  "category": "blink-ai",
+  "icon": "feedback",
+  "description": "Typeform-style survey that saves responses to Blink DB.",
+  "keywords": [
+    "survey",
+    "typeform",
+    "form",
+    "blink",
+    "quiz"
+  ],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "surveyId": {
+      "type": "string",
+      "default": ""
+    },
+    "displayMode": {
+      "type": "string",
+      "default": "embed"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Take Survey"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/ai-chat",
+  "title": "Blink AI Chat",
+  "category": "blink-ai",
+  "icon": "format-chat",
+  "description": "AI-powered chatbot with optional RAG knowledge base.",
+  "keywords": ["chat", "ai", "chatbot", "blink", "rag"],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "collection": { "type": "string", "default": "default" },
+    "title": { "type": "string", "default": "Ask AI" },
+    "placeholder": { "type": "string", "default": "Ask me anything..." },
+    "position": { "type": "string", "default": "inline" },
+    "systemPrompt": { "type": "string", "default": "" },
+    "model": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

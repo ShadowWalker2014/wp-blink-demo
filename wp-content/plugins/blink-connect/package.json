@@ -1,0 +1,12 @@
+{
+  "name": "blink-connect-blocks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build && node copy-block-assets.js",
+    "start": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  }
+}

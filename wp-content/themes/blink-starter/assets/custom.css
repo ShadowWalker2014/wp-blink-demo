@@ -1,0 +1,46 @@
+.hero-section { position: relative; overflow: hidden; }
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(99,102,241,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(6,182,212,0.08) 0%, transparent 50%);
+  animation: drift 25s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-3%, 2%) rotate(1deg); }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.feature-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99,102,241,0.1) !important;
+}
+
+.cta-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 50%, #6366f1 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+  border-radius: 24px;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.dark-section { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); }

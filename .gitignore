@@ -1,0 +1,21 @@
+.env
+.env.*
+node_modules
+.DS_Store
+
+# Stock WP plugins (not ours)
+wp-content/plugins/akismet/
+wp-content/plugins/elementor/
+wp-content/plugins/hello.php
+wp-content/plugins/index.php
+
+# Stock WP themes (not ours)
+wp-content/themes/twenty*/
+wp-content/themes/index.php
+
+# WP uploads
+wp-content/uploads/
+
+# Blink Connect plugin build artifacts
+wp-content/plugins/blink-connect/node_modules/
+wp-content/plugins/blink-connect/package-lock.json

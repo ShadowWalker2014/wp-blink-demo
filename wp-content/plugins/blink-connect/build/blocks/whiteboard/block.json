@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/whiteboard",
+  "title": "Blink Whiteboard",
+  "category": "blink-ai",
+  "icon": "edit",
+  "description": "Real-time collaborative whiteboard — multiple users draw together, live via WebSocket.",
+  "keywords": [
+    "whiteboard",
+    "draw",
+    "realtime",
+    "collaborative",
+    "blink",
+    "canvas"
+  ],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "channel": {
+      "type": "string",
+      "default": "whiteboard"
+    },
+    "title": {
+      "type": "string",
+      "default": "Collaborative Whiteboard"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

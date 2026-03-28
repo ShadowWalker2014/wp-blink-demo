@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/realtime-chat",
+  "title": "Blink Live Chat",
+  "category": "blink-ai",
+  "icon": "share",
+  "description": "Real-time live chat widget powered by Blink Realtime — pub/sub WebSocket channels with presence.",
+  "keywords": [
+    "realtime",
+    "live",
+    "chat",
+    "websocket",
+    "blink",
+    "pubsub"
+  ],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "channel": {
+      "type": "string",
+      "default": "public"
+    },
+    "title": {
+      "type": "string",
+      "default": "Live Chat"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Say something..."
+    },
+    "presence": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

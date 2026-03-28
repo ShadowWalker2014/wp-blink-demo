@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blink/smart-form",
+  "title": "Blink Smart Form",
+  "category": "blink-ai",
+  "icon": "feedback",
+  "description": "Database-powered form that saves submissions to Blink DB.",
+  "keywords": ["form", "database", "blink", "contact", "submit"],
+  "textdomain": "blink-connect",
+  "attributes": {
+    "handle": { "type": "string", "default": "contact" },
+    "table": { "type": "string", "default": "" },
+    "fields": { "type": "string", "default": "" },
+    "submitText": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
