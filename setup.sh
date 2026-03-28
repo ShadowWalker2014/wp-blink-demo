@@ -31,24 +31,36 @@ echo "📝 Setting permalinks..."
 $WP wp rewrite structure '/%postname%/' --allow-root
 $WP wp rewrite flush --allow-root
 
+echo "🗑️  Removing default pages..."
+$WP wp post delete $($WP wp post list --post_type=page --format=ids --allow-root) --force --allow-root 2>/dev/null || true
+$WP wp post delete $($WP wp post list --post_type=post --format=ids --allow-root) --force --allow-root 2>/dev/null || true
+
 echo "📄 Importing pages..."
-for page in home about contact demos; do
-  FILE="site-content/pages/${page}-final.html"
+declare -A TITLES=(
+  [home]="Home"
+  [about]="About"
+  [contact]="Contact"
+  [demos]="AI Demos"
+  [agent]="AI Agent"
+  [live-chat]="Live Chat Demo"
+  [whiteboard]="Collaborative Whiteboard"
+  [survey]="Survey Demo"
+  [articles]="Articles"
+)
+
+for page in home about contact demos agent live-chat whiteboard survey articles; do
+  FILE="site-content/pages/${page}.html"
   if [ ! -f "$FILE" ]; then
-    echo "  ⚠️  Skipping $page (no ${page}-final.html)"
+    echo "  ⚠️  Skipping $page (no file)"
     continue
   fi
 
-  SLUG="$page"
-  TITLE="$(echo "$page" | sed 's/.*/\u&/')"
-  [ "$page" = "home" ] && TITLE="Home" && SLUG="home"
-  [ "$page" = "demos" ] && TITLE="Demos"
-
+  TITLE="${TITLES[$page]}"
   docker cp "$FILE" "$(docker compose ps -q wordpress):/tmp/${page}.html"
   PAGE_ID=$($WP wp post create \
     --post_type=page \
     --post_title="$TITLE" \
-    --post_name="$SLUG" \
+    --post_name="$page" \
     --post_status=publish \
     --porcelain \
     --allow-root)
@@ -57,7 +69,7 @@ for page in home about contact demos; do
     --post_content="$($WP cat /tmp/${page}.html)" \
     --allow-root
 
-  echo "  ✅ Created $TITLE (ID: $PAGE_ID)"
+  echo "  ✅ $TITLE (/$page/)"
 done
 
 echo "🏠 Setting homepage..."

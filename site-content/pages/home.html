@@ -1,69 +1,282 @@
-<!-- wp:html -->
-<div class="blink-page">
+<!-- ═══ HERO ═══ -->
+<!-- wp:group {"className":"blink-hero-block","style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"clamp(160px,22vw,240px)","bottom":"clamp(100px,14vw,160px)","left":"28px","right":"28px"}}},"layout":{"type":"constrained","contentSize":"680px"}} -->
+<div class="wp-block-group blink-hero-block" style="background-color:#09090b;padding-top:clamp(160px,22vw,240px);padding-right:28px;padding-bottom:clamp(100px,14vw,160px);padding-left:28px">
 
-  <section class="hero">
-    <div class="hero__grid"></div>
-    <div class="hero__glow"></div>
-    <div class="hero__inner">
-      <div class="hero__badge anim">Now powering WordPress</div>
-      <h1 class="anim">The AI backend for<br><span>every WordPress site</span></h1>
-      <p class="hero__sub anim">180+ AI models, vector search, SQL database, auth, real-time, edge functions. One plugin install on WP Engine. Zero configuration.</p>
-      <div class="hero__actions anim">
-        <a href="https://blink.new" class="btn btn--primary">Start Building Free →</a>
-        <a href="https://blink.new/docs" class="btn btn--ghost">Documentation</a>
-      </div>
-      <div class="trust anim">
-        <span>GPT-5</span><span>Claude</span><span>Gemini</span><span>Turso</span><span>Deno</span>
-      </div>
-    </div>
-  </section>
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"11px","fontWeight":"500","letterSpacing":"0.08em","textTransform":"uppercase"},"border":{"radius":"99px","color":"#27272a","width":"1px"},"spacing":{"padding":{"top":"5px","bottom":"5px","left":"16px","right":"16px"}}}} -->
+<p class="wp-block-paragraph has-text-align-center" style="border-color:#27272a;border-width:1px;border-radius:99px;color:#71717a;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-top:5px;padding-right:16px;padding-bottom:5px;padding-left:16px;width:fit-content;margin:0 auto 36px">Blink × WP Engine</p>
+<!-- /wp:paragraph -->
 
-  <section class="section" id="features">
-    <div class="section__inner">
-      <div class="sh anim"><h2>Everything your site needs</h2><p>Replace 5–8 SaaS subscriptions with one plugin install.</p></div>
-      <div class="fgrid stagger">
-        <div class="fcard anim"><div class="fcard__icon">⚡</div><h3>AI Gateway</h3><p>Access 180+ models — GPT-5, Claude, Gemini. Text, images, video, speech. Stream responses in real-time. Billed at cost, no markup.</p></div>
-        <div class="fcard anim"><div class="fcard__icon">🔍</div><h3>Knowledge Base</h3><p>RAG-powered Q&A. Upload docs, auto-embed as vectors. AI answers grounded in your content with source citations.</p></div>
-        <div class="fcard anim"><div class="fcard__icon">🗄️</div><h3>Database</h3><p>Global edge SQL with row-level security. Auto-scaling. Describe your schema in natural language and it exists.</p></div>
-        <div class="fcard anim"><div class="fcard__icon">🔐</div><h3>Authentication</h3><p>Social logins, magic links, role-based access. Bridges WordPress users to Blink seamlessly. No extra auth system.</p></div>
-        <div class="fcard anim"><div class="fcard__icon">📡</div><h3>Real-time</h3><p>WebSocket messaging, presence, live updates. Chat, notifications, collaboration — something WordPress never had.</p></div>
-        <div class="fcard anim"><div class="fcard__icon">🌐</div><h3>Edge Functions</h3><p>Server-side logic deployed globally. Webhooks, API routes, cron jobs. No infrastructure to manage.</p></div>
-      </div>
-    </div>
-  </section>
+<!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.05em","lineHeight":"1.04","fontSize":"clamp(38px,7vw,78px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"28px"}}}} -->
+<h1 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(38px,7vw,78px);font-weight:700;letter-spacing:-0.05em;line-height:1.04;margin-bottom:28px">AI superpowers for every WordPress site</h1>
+<!-- /wp:heading -->
 
-  <section class="section stats">
-    <div class="section__inner">
-      <div class="sh anim"><h2>Built for scale</h2></div>
-      <div class="sgrid stagger">
-        <div class="anim"><div class="snum" data-count="180">0</div><div class="slbl">AI Models</div></div>
-        <div class="anim"><div class="snum" data-count="1.5M">0</div><div class="slbl">WPE Sites</div></div>
-        <div class="anim"><div class="snum">&lt;2min</div><div class="slbl">Prompt to Live</div></div>
-        <div class="anim"><div class="snum">$0</div><div class="slbl">Infra Overhead</div></div>
-      </div>
-    </div>
-  </section>
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#a1a1aa"},"typography":{"fontSize":"clamp(15px,1.4vw,18px)","lineHeight":"1.75"},"spacing":{"margin":{"bottom":"48px"}}}} -->
+<p class="has-text-align-center" style="color:#a1a1aa;font-size:clamp(15px,1.4vw,18px);line-height:1.75;margin-bottom:48px">Connect 180+ AI models (GPT-5.2, Claude Opus 4.5, Gemini 3), deploy AI Agents that search &amp; act, and build a RAG Knowledge Base — all as native Gutenberg blocks. Zero code, zero servers.</p>
+<!-- /wp:paragraph -->
 
-  <section class="section steps" id="how-it-works">
-    <div class="section__inner">
-      <div class="sh anim"><h2>How it works</h2><p>Three steps. Zero coding. Instant results.</p></div>
-      <div class="stgrid stagger">
-        <div class="stp anim"><div class="stp__n">01</div><h3>Describe your vision</h3><p>"Build a yoga studio site with member area, class booking, and AI support chat trained on our FAQs."</p></div>
-        <div class="stp anim"><div class="stp__n">02</div><h3>AI builds everything</h3><p>Provisions WP Engine, generates theme, creates pages, installs AI chatbot, configures database — under two minutes.</p></div>
-        <div class="stp anim"><div class="stp__n">03</div><h3>You're live</h3><p>Professional site on WP Engine with AI, database, auth, real-time. Managed by AI. Fully owned by you.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section__inner">
-      <div class="cta anim-s">
-        <h2>Ready to get started?</h2>
-        <p>Every WP Engine site deserves an AI-powered backend.<br>Start building for free today.</p>
-        <a href="https://blink.new" class="btn btn--primary">Start Building Free →</a>
-      </div>
-    </div>
-  </section>
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"style":{"border":{"radius":"9px"},"typography":{"fontSize":"14px","fontWeight":"600"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"26px","right":"26px"}},"color":{"background":"#6366f1","text":"#ffffff"}}} -->
+<div class="wp-block-button" style="font-size:14px;font-weight:600"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-radius:9px;background-color:#6366f1;color:#ffffff;padding-top:12px;padding-right:26px;padding-bottom:12px;padding-left:26px" href="/demos/">See Live Demos →</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"style":{"border":{"radius":"9px","color":"#27272a","width":"1px"},"typography":{"fontSize":"14px"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"26px","right":"26px"}},"color":{"background":"#18181b","text":"#a1a1aa"}}} -->
+<div class="wp-block-button" style="font-size:14px"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-color:#27272a;border-width:1px;border-radius:9px;background-color:#18181b;color:#a1a1aa;padding-top:12px;padding-right:26px;padding-bottom:12px;padding-left:26px" href="https://blink.new" target="_blank" rel="noopener">Get Started Free</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 
 </div>
-<!-- /wp:html -->
+<!-- /wp:group -->
+
+<!-- ═══ STATS ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"clamp(48px,6vw,72px)","bottom":"clamp(48px,6vw,72px)","left":"28px","right":"28px"}},"border":{"top":{"color":"#27272a","width":"1px"},"bottom":{"color":"#27272a","width":"1px"}}},"layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-group" style="background-color:#111113;border-top:1px solid #27272a;border-bottom:1px solid #27272a;padding-top:clamp(48px,6vw,72px);padding-right:28px;padding-bottom:clamp(48px,6vw,72px);padding-left:28px">
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":"32px"}}} -->
+<div class="wp-block-columns">
+
+<!-- wp:column {"style":{"spacing":{"padding":{"top":"0","bottom":"0"}}}} -->
+<div class="wp-block-column" style="text-align:center">
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.06em","fontSize":"clamp(44px,6vw,68px)","lineHeight":"1"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-0.06em;line-height:1;margin-bottom:8px">180+</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"12px","fontWeight":"500","letterSpacing":"0.07em","textTransform":"uppercase"}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase">AI Models</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column" style="text-align:center">
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.06em","fontSize":"clamp(44px,6vw,68px)","lineHeight":"1"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-0.06em;line-height:1;margin-bottom:8px">1</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"12px","fontWeight":"500","letterSpacing":"0.07em","textTransform":"uppercase"}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase">Plugin Install</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column" style="text-align:center">
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.06em","fontSize":"clamp(44px,6vw,68px)","lineHeight":"1"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-0.06em;line-height:1;margin-bottom:8px">0</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"12px","fontWeight":"500","letterSpacing":"0.07em","textTransform":"uppercase"}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase">Lines of Code</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column" style="text-align:center">
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.06em","fontSize":"clamp(44px,6vw,68px)","lineHeight":"1"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(44px,6vw,68px);font-weight:700;letter-spacing:-0.06em;line-height:1;margin-bottom:8px">99.9%</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"12px","fontWeight":"500","letterSpacing":"0.07em","textTransform":"uppercase"}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase">Uptime SLA</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+</div>
+<!-- /wp:columns -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- ═══ FEATURES ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"clamp(80px,10vw,128px)","bottom":"clamp(80px,10vw,128px)","left":"28px","right":"28px"}}},"layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-group" style="background-color:#09090b;padding-top:clamp(80px,10vw,128px);padding-right:28px;padding-bottom:clamp(80px,10vw,128px);padding-left:28px">
+
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.04em","lineHeight":"1.08","fontSize":"clamp(28px,3.5vw,46px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"14px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(28px,3.5vw,46px);font-weight:700;letter-spacing:-0.04em;line-height:1.08;margin-bottom:14px">From AI chatbots to autonomous agents —<br>everything in one plugin</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"16px"},"spacing":{"margin":{"bottom":"clamp(48px,6vw,72px)"}}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:16px;margin-bottom:clamp(48px,6vw,72px)">Every capability ships as a native Gutenberg block. Drag, drop, configure — no API keys, no servers, no DevOps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":"1px"}},"className":"blink-feature-grid"} -->
+<div class="wp-block-columns blink-feature-grid" style="border:1px solid #27272a;border-radius:16px;overflow:hidden;background:#27272a;gap:1px">
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">💬</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">AI Gateway · 180+ Models</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">Access GPT-5.2, Claude Opus 4.5, Gemini 3 Flash, Grok 4, and 176 more — text, images, video, speech. One block, every model, market-rate pricing with no markup.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">🎨</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">Image Generation</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">Text-to-image and photo editing via Gemini AI. Style presets, multi-image upload, instant results.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">📝</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">Smart Forms</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">Visual form builder with managed database. Submissions saved automatically — no backend code required.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+</div>
+<!-- /wp:columns -->
+
+<!-- wp:spacer {"height":"1px"} --><div style="height:1px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":"1px"}},"className":"blink-feature-grid"} -->
+<div class="wp-block-columns blink-feature-grid" style="border:1px solid #27272a;border-radius:16px;overflow:hidden;background:#27272a;gap:1px;margin-top:1px">
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">🔐</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">Authentication</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">One-click OAuth sign-in via Google and GitHub. Blink Auth issues JWTs — users unlock gated AI features.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">📚</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">Knowledge Base</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">Import docs or crawl any website. AI chatbot answers only from your curated content — no hallucinations.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"32px","bottom":"32px","left":"28px","right":"28px"}}}} -->
+<div class="wp-block-column" style="background-color:#111113;padding:32px 28px">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px"},"spacing":{"margin":{"bottom":"16px"}}}} --><p style="font-size:20px;margin-bottom:16px">⚡</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"600","fontSize":"14.5px","letterSpacing":"-0.01em"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h3 class="wp-block-heading" style="color:#fafafa;font-size:14.5px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px">Image Gen · Storage · Real-time</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.65"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.65">Text-to-image with DALL-E, Imagen, and more. File storage with built-in CDN. Live WebSocket channels for presence and real-time updates — all one block away.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+</div>
+<!-- /wp:columns -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- ═══ STEPS ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"clamp(80px,10vw,128px)","bottom":"clamp(80px,10vw,128px)","left":"28px","right":"28px"}},"border":{"top":{"color":"#27272a","width":"1px"}}},"layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-group" style="background-color:#111113;border-top:1px solid #27272a;padding-top:clamp(80px,10vw,128px);padding-right:28px;padding-bottom:clamp(80px,10vw,128px);padding-left:28px">
+
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.04em","lineHeight":"1.08","fontSize":"clamp(28px,3.5vw,46px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"14px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(28px,3.5vw,46px);font-weight:700;letter-spacing:-0.04em;line-height:1.08;margin-bottom:14px">Up and running in minutes</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"16px"},"spacing":{"margin":{"bottom":"clamp(48px,6vw,72px)"}}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:16px;margin-bottom:clamp(48px,6vw,72px)">No API keys, no server setup, no deploy pipelines.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":"1px"}}} -->
+<div class="wp-block-columns" style="border:1px solid #27272a;border-radius:16px;overflow:hidden;background:#27272a;gap:1px">
+
+<!-- wp:column {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"40px","bottom":"40px","left":"32px","right":"32px"}}}} -->
+<div class="wp-block-column" style="background-color:#09090b;padding:40px 32px">
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"800","letterSpacing":"-0.07em","fontSize":"54px","lineHeight":"1"},"color":{"text":"#27272a"},"spacing":{"margin":{"bottom":"20px"}}}} -->
+<h3 class="wp-block-heading" style="color:#27272a;font-size:54px;font-weight:800;letter-spacing:-0.07em;line-height:1;margin-bottom:20px">01</h3>
+<!-- /wp:heading -->
+<!-- wp:heading {"level":4,"style":{"typography":{"fontWeight":"600","fontSize":"15.5px"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h4 class="wp-block-heading" style="color:#fafafa;font-size:15.5px;font-weight:600;margin-bottom:8px">Install Blink Connect</h4>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.7"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.7">Upload the plugin to your WordPress site. Paste your Blink project ID and publishable key — one-time setup.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"40px","bottom":"40px","left":"32px","right":"32px"}}}} -->
+<div class="wp-block-column" style="background-color:#09090b;padding:40px 32px">
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"800","letterSpacing":"-0.07em","fontSize":"54px","lineHeight":"1"},"color":{"text":"#27272a"},"spacing":{"margin":{"bottom":"20px"}}}} -->
+<h3 class="wp-block-heading" style="color:#27272a;font-size:54px;font-weight:800;letter-spacing:-0.07em;line-height:1;margin-bottom:20px">02</h3>
+<!-- /wp:heading -->
+<!-- wp:heading {"level":4,"style":{"typography":{"fontWeight":"600","fontSize":"15.5px"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h4 class="wp-block-heading" style="color:#fafafa;font-size:15.5px;font-weight:600;margin-bottom:8px">Add blocks to any page</h4>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.7"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.7">Search "Blink" in Gutenberg. Drag AI Chat, AI Agent, Knowledge Base, or Smart Form onto any page. Configure model, instructions, and data source — all in the block settings panel.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+<!-- wp:column {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"40px","bottom":"40px","left":"32px","right":"32px"}}}} -->
+<div class="wp-block-column" style="background-color:#09090b;padding:40px 32px">
+<!-- wp:heading {"level":3,"style":{"typography":{"fontWeight":"800","letterSpacing":"-0.07em","fontSize":"54px","lineHeight":"1"},"color":{"text":"#27272a"},"spacing":{"margin":{"bottom":"20px"}}}} -->
+<h3 class="wp-block-heading" style="color:#27272a;font-size:54px;font-weight:800;letter-spacing:-0.07em;line-height:1;margin-bottom:20px">03</h3>
+<!-- /wp:heading -->
+<!-- wp:heading {"level":4,"style":{"typography":{"fontWeight":"600","fontSize":"15.5px"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"8px"}}}} -->
+<h4 class="wp-block-heading" style="color:#fafafa;font-size:15.5px;font-weight:600;margin-bottom:8px">Publish and ship</h4>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"color":{"text":"#71717a"},"typography":{"fontSize":"13.5px","lineHeight":"1.7"}}} -->
+<p style="color:#71717a;font-size:13.5px;line-height:1.7">Hit Publish. Streaming AI responses, image generation, form submissions — all live, zero code written.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+
+</div>
+<!-- /wp:columns -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- ═══ CTA ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"clamp(64px,8vw,96px)","bottom":"clamp(80px,10vw,128px)","left":"28px","right":"28px"}}},"layout":{"type":"constrained","contentSize":"900px"}} -->
+<div class="wp-block-group" style="background-color:#09090b;border-top:1px solid #27272a;padding-top:clamp(64px,8vw,96px);padding-right:28px;padding-bottom:clamp(80px,10vw,128px);padding-left:28px">
+
+<!-- wp:group {"className":"blink-cta-card","style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"clamp(56px,8vw,96px)","bottom":"clamp(56px,8vw,96px)","left":"clamp(24px,4vw,64px)","right":"clamp(24px,4vw,64px)"}},"border":{"color":"#27272a","width":"1px","radius":"20px"}},"layout":{"type":"constrained","contentSize":"640px"}} -->
+<div class="wp-block-group blink-cta-card" style="background-color:#111113;border:1px solid #27272a;border-radius:20px;padding-top:clamp(56px,8vw,96px);padding-right:clamp(24px,4vw,64px);padding-bottom:clamp(56px,8vw,96px);padding-left:clamp(24px,4vw,64px)">
+
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.035em","lineHeight":"1.1","fontSize":"clamp(26px,3.5vw,42px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"14px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(26px,3.5vw,42px);font-weight:700;letter-spacing:-0.035em;line-height:1.1;margin-bottom:14px">180+ AI models. Autonomous agents.<br>Knowledge base RAG. One plugin.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"16px","lineHeight":"1.65"},"spacing":{"margin":{"bottom":"40px"}}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:16px;line-height:1.65;margin-bottom:40px">The full AI backend — Gateway, Agents, RAG, Database, Auth — as native WordPress blocks. Ship in minutes, not months.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"style":{"border":{"radius":"9px"},"typography":{"fontSize":"14px","fontWeight":"600"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"26px","right":"26px"}},"color":{"background":"#6366f1","text":"#ffffff"}}} -->
+<div class="wp-block-button" style="font-size:14px;font-weight:600"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-radius:9px;background-color:#6366f1;color:#ffffff;padding-top:12px;padding-right:26px;padding-bottom:12px;padding-left:26px" href="/demos/">Try the Live Demos</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"style":{"border":{"radius":"9px","color":"#27272a","width":"1px"},"typography":{"fontSize":"14px"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"26px","right":"26px"}},"color":{"background":"#18181b","text":"#a1a1aa"}}} -->
+<div class="wp-block-button" style="font-size:14px"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-color:#27272a;border-width:1px;border-radius:9px;background-color:#18181b;color:#a1a1aa;padding-top:12px;padding-right:26px;padding-bottom:12px;padding-left:26px" href="https://blink.new" target="_blank" rel="noopener">Create a Blink Account</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+

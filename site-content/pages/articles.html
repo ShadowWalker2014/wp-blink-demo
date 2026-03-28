@@ -1,0 +1,209 @@
+
+<!-- wp:html -->
+<style>
+.blink-article-card:hover {
+  border-color: var(--border2) !important;
+  transform: translateY(-2px);
+}
+.blink-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+/* Fix header overlap on all non-homepage content */
+body:not(.page-id-20):not(.page-slug-agent):not(.page-slug-survey) .wp-site-blocks > * + * {
+  scroll-margin-top: 72px;
+}
+body:not(.page-id-20):not(.page-slug-agent):not(.page-slug-survey) .wp-block-post-content,
+body.single-post .wp-block-post-content,
+body.category .wp-site-blocks,
+body.single .wp-site-blocks,
+body.page:not(.page-id-20) .wp-site-blocks {
+  padding-top: 80px;
+}
+.admin-bar body:not(.page-id-20) .wp-block-post-content,
+.admin-bar body.category .wp-site-blocks,
+.admin-bar body.single .wp-site-blocks {
+  padding-top: 112px;
+}
+</style>
+<!-- /wp:html -->
+
+<!-- ═══ HERO ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"clamp(120px,16vw,180px)","bottom":"clamp(64px,8vw,96px)","left":"28px","right":"28px"}}},"layout":{"type":"constrained","contentSize":"780px"}} -->
+<div class="wp-block-group" style="background-color:#09090b;padding-top:clamp(120px,16vw,180px);padding-right:28px;padding-bottom:clamp(64px,8vw,96px);padding-left:28px">
+
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"11px","fontWeight":"600","letterSpacing":"0.08em","textTransform":"uppercase"},"border":{"radius":"99px","color":"#27272a","width":"1px"},"spacing":{"padding":{"top":"5px","bottom":"5px","left":"16px","right":"16px"}}}} -->
+<p class="has-text-align-center" style="border-color:#27272a;border-width:1px;border-radius:99px;color:#71717a;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding-top:5px;padding-right:16px;padding-bottom:5px;padding-left:16px;width:fit-content;margin:0 auto 28px">Blink Platform</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.04em","lineHeight":"1.08","fontSize":"clamp(32px,5vw,60px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"20px"}}}} -->
+<h1 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(32px,5vw,60px);font-weight:700;letter-spacing:-0.04em;line-height:1.08;margin-bottom:20px">Learn the Blink Platform</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"clamp(15px,1.3vw,17px)","lineHeight":"1.7"}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:clamp(15px,1.3vw,17px);line-height:1.7">Deep dives into AI Gateway, AI Agents, Knowledge Base, Database, Auth, Edge Functions, and more — everything that makes Blink the fastest way to ship AI-powered apps.</p>
+<!-- /wp:paragraph -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- ═══ ARTICLE GRID ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#09090b"},"spacing":{"padding":{"top":"clamp(48px,6vw,72px)","bottom":"clamp(80px,10vw,128px)","left":"28px","right":"28px"}}},"layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-group" style="background-color:#09090b;padding-top:clamp(48px,6vw,72px);padding-right:28px;padding-bottom:clamp(80px,10vw,128px);padding-left:28px">
+
+<!-- wp:html -->
+<div class="blink-articles-grid">
+<!-- wp:html -->
+<a href="/what-is-blink-agentic-coding-platform/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#818cf8;background:#818cf818;padding:3px 10px;border-radius:999px;margin-bottom:14px">Overview</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">What is Blink?</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">The all-in-one agentic coding platform — AI Gateway, database, auth, edge functions, knowledge base, and real-time in one.</p>
+  <span style="font-size:13px;font-weight:500;color:#818cf8">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-ai-gateway-180-models/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#06b6d4;background:#06b6d418;padding:3px 10px;border-radius:999px;margin-bottom:14px">AI Gateway</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">AI Gateway: 180+ Models</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Connect GPT-5.2, Claude Opus 4.5, Gemini 3 Flash, Grok 4, and 176 more — text, images, video, speech at market rate.</p>
+  <span style="font-size:13px;font-weight:500;color:#06b6d4">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-ai-agents-multi-step-reasoning/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a78bfa;background:#a78bfa18;padding:3px 10px;border-radius:999px;margin-bottom:14px">AI Agents</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">AI Agents: Multi-Step Reasoning</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Agents that search the web, query databases, run code, and take action — not just chatbots. Autonomous multi-step AI.</p>
+  <span style="font-size:13px;font-weight:500;color:#a78bfa">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-knowledge-base-rag-vector-search/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#34d399;background:#34d39918;padding:3px 10px;border-radius:999px;margin-bottom:14px">Knowledge Base</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Knowledge Base (RAG)</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Upload PDFs, docs, URLs. Blink chunks, embeds, and vector-indexes automatically. AI answers with semantic search + citations.</p>
+  <span style="font-size:13px;font-weight:500;color:#34d399">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-edge-functions-global-serverless/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f59e0b;background:#f59e0b18;padding:3px 10px;border-radius:999px;margin-bottom:14px">Edge Functions</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Edge Functions</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">TypeScript on Deno, deployed to edge servers globally. Sub-10ms latency, no cold starts, secrets never exposed client-side.</p>
+  <span style="font-size:13px;font-weight:500;color:#f59e0b">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-database-turso-sql-edge/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#60a5fa;background:#60a5fa18;padding:3px 10px;border-radius:999px;margin-bottom:14px">Database</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Database: Zero-Config SQL</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Turso SQL replicated to AWS edge globally. Auto-provisioned, row-level security by default, daily backups. Just describe your data.</p>
+  <span style="font-size:13px;font-weight:500;color:#60a5fa">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-authentication-social-login-oauth/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f472b6;background:#f472b618;padding:3px 10px;border-radius:999px;margin-bottom:14px">Auth</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Authentication in 60 Seconds</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Google, GitHub, Apple, Microsoft OAuth, magic links, email/password. No OAuth app setup. Role-based access out of the box.</p>
+  <span style="font-size:13px;font-weight:500;color:#f472b6">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-vs-traditional-backend-comparison/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fb923c;background:#fb923c18;padding:3px 10px;border-radius:999px;margin-bottom:14px">Comparison</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Blink vs Traditional Backend</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Traditional AI app stacks take 2–4 weeks to set up. Blink replaces 10+ services with one integrated platform in minutes.</p>
+  <span style="font-size:13px;font-weight:500;color:#fb923c">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/build-saas-with-blink/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4ade80;background:#4ade8018;padding:3px 10px;border-radius:999px;margin-bottom:14px">Tutorial</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Build a SaaS in Under an Hour</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Auth, database, Stripe subscriptions, multi-tier plans, team workspaces, admin dashboard — from zero to paying customers in 60 min.</p>
+  <span style="font-size:13px;font-weight:500;color:#4ade80">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-realtime-websockets-presence/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#38bdf8;background:#38bdf818;padding:3px 10px;border-radius:999px;margin-bottom:14px">Real-Time</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Real-Time: WebSockets & Presence</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Built-in WebSocket channels, presence tracking, live counters, collaborative features — no Socket.io, no Redis, zero setup.</p>
+  <span style="font-size:13px;font-weight:500;color:#38bdf8">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/build-ai-chatbot-knowledge-base-blink/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4ade80;background:#4ade8018;padding:3px 10px;border-radius:999px;margin-bottom:14px">Tutorial</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Build an AI Chatbot in 5 Minutes</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">RAG-powered chatbot with streaming responses, source citations, conversation history, and human handoff — 5-minute setup.</p>
+  <span style="font-size:13px;font-weight:500;color:#4ade80">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-best-platform-ai-apps-2025/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c084fc;background:#c084fc18;padding:3px 10px;border-radius:999px;margin-bottom:14px">Analysis</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Best AI Platform in 2025</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Why Blink is the only platform that combines an AI coding agent with a complete all-in-one backend — and why it matters.</p>
+  <span style="font-size:13px;font-weight:500;color:#c084fc">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-security-row-level-encryption-gdpr/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f87171;background:#f8717118;padding:3px 10px;border-radius:999px;margin-bottom:14px">Security</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">Security: RLS, Encryption & GDPR</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Row-level security by default, end-to-end encryption, GDPR compliance, secrets manager, isolated databases per project.</p>
+  <span style="font-size:13px;font-weight:500;color:#f87171">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-for-non-developers-natural-language/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;background:#fbbf2418;padding:3px 10px;border-radius:999px;margin-bottom:14px">Guide</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">For Non-Developers</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Build full-stack apps with natural language. No JavaScript, SQL, or DevOps required — entrepreneurs ship in 35 minutes.</p>
+  <span style="font-size:13px;font-weight:500;color:#fbbf24">Read article →</span>
+</a>
+<!-- /wp:html -->
+<!-- wp:html -->
+<a href="/blink-file-storage-cdn-image-optimization/" class="blink-article-card" style="display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .15s,transform .15s">
+  <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2dd4bf;background:#2dd4bf18;padding:3px 10px;border-radius:999px;margin-bottom:14px">Storage</span>
+  <h3 style="font-size:16px;font-weight:600;color:var(--fg);margin:0 0 10px;line-height:1.4">File Storage with Built-In CDN</h3>
+  <p style="font-size:13.5px;color:var(--fg3);line-height:1.65;margin:0 0 16px">Upload, serve, and optimize files via global CDN. Automatic image resizing, WebP conversion, progress tracking — zero config.</p>
+  <span style="font-size:13px;font-weight:500;color:#2dd4bf">Read article →</span>
+</a>
+<!-- /wp:html -->
+</div>
+<!-- /wp:html -->
+
+</div>
+<!-- /wp:group -->
+
+<!-- ═══ CTA ═══ -->
+<!-- wp:group {"style":{"color":{"background":"#111113"},"spacing":{"padding":{"top":"clamp(64px,8vw,96px)","bottom":"clamp(64px,8vw,96px)","left":"28px","right":"28px"}},"border":{"top":{"color":"#27272a","width":"1px"}}},"layout":{"type":"constrained","contentSize":"600px"}} -->
+<div class="wp-block-group" style="background-color:#111113;border-top:1px solid #27272a;padding-top:clamp(64px,8vw,96px);padding-right:28px;padding-bottom:clamp(64px,8vw,96px);padding-left:28px;text-align:center">
+
+<!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"700","letterSpacing":"-0.035em","lineHeight":"1.1","fontSize":"clamp(24px,3vw,38px)"},"color":{"text":"#fafafa"},"spacing":{"margin":{"bottom":"14px"}}}} -->
+<h2 class="wp-block-heading has-text-align-center" style="color:#fafafa;font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-0.035em;line-height:1.1;margin-bottom:14px">Ready to build?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","style":{"color":{"text":"#71717a"},"typography":{"fontSize":"16px","lineHeight":"1.65"},"spacing":{"margin":{"bottom":"32px"}}}} -->
+<p class="has-text-align-center" style="color:#71717a;font-size:16px;line-height:1.65;margin-bottom:32px">Start for free — 10 credits/month, no credit card required. Go from idea to deployed app in minutes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"style":{"border":{"radius":"8px"},"typography":{"fontSize":"14px","fontWeight":"600"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"24px","right":"24px"}},"color":{"background":"#6366f1","text":"#ffffff"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-radius:8px;background-color:#6366f1;color:#ffffff;padding:12px 24px;font-size:14px;font-weight:600" href="https://blink.new" target="_blank" rel="noopener">Start building free →</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"style":{"border":{"radius":"8px","color":"#27272a","width":"1px"},"typography":{"fontSize":"14px"},"spacing":{"padding":{"top":"12px","bottom":"12px","left":"24px","right":"24px"}},"color":{"background":"#18181b","text":"#a1a1aa"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="border-color:#27272a;border-width:1px;border-radius:8px;background-color:#18181b;color:#a1a1aa;padding:12px 24px;font-size:14px" href="/demos/">Try live demos</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+
+</div>
+<!-- /wp:group -->
+
